@@ -8,7 +8,8 @@ const RESTAURANT_CONFIG = {
   name: 'خيمة المذاق للأكل التقليدي',
   whatsappNumber: '213662549332',
   phoneDisplay: '0662 54 93 32',
-  addressDisplay: '', // مثال: 'حي ...، المدينة'
+  addressDisplay: 'عرض موقع المطعم على خرائط Google',
+  mapUrl: 'https://maps.app.goo.gl/JT4SpN2RnQRfA4YVA',
   hoursDisplay: 'يومياً من 12:00 ظهراً إلى 23:00 ليلاً',
   deliveryFee: null,  // ضع رقماً بالدينار إن أردت احتساب رسوم توصيل ثابتة، أو null لعرض "تُحدَّد عند التأكيد"
   currency: 'د.ج',
@@ -373,7 +374,11 @@ function hydrateRestaurantInfo() {
   if (addressEl) {
     const addrItem = addressEl.closest('li');
     if (RESTAURANT_CONFIG.addressDisplay) {
-      addressEl.textContent = RESTAURANT_CONFIG.addressDisplay;
+      if (RESTAURANT_CONFIG.mapUrl) {
+        addressEl.innerHTML = `<a href="${RESTAURANT_CONFIG.mapUrl}" target="_blank" rel="noopener" style="font-weight:700; color:var(--burgundy);">📍 ${RESTAURANT_CONFIG.addressDisplay}</a>`;
+      } else {
+        addressEl.textContent = RESTAURANT_CONFIG.addressDisplay;
+      }
       if (addrItem) addrItem.hidden = false;
     } else if (addrItem) {
       addrItem.hidden = true;
